@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <title>APO 2026 workshop & кредит (концепц)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+<header class="bg-sky-900 text-white px-4 py-3 flex justify-between items-center">
+  <div class="text-[10px] tracking-[0.25em] font-semibold uppercase">
+    APO · Workshop & Кредит · 2026 (жишээ)
+  </div>
+  <nav class="hidden sm:flex gap-4 text-[11px] opacity-90">
+    <a href="#list" class="hover:underline">Workshop-ууд</a>
+    <a href="#detail" class="hover:underline">Дэлгэрэнгүй</a>
+  </nav>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+  <!-- Тайлбар -->
+  <section class="bg-white rounded-2xl shadow p-4 text-sm">
+    <p class="inline-flex text-[10px] font-semibold uppercase tracking-[0.2em] bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
+      Концепц прототип · статик хуудас
+    </p>
+    <h1 class="mt-2 text-lg font-bold">
+      APO-ийн 2026 оны workshop-уудын кредитийн урсгалыг монгол хэл дээр үзүүлэх загвар
+    </h1>
+    <p class="mt-2 text-slate-600">
+      Доорх жишээнд APO-гийн 2026 онд Пакистанд болох
+      “ЖДҮ-ийн хүний нөөцийн менежмент” семинар болон
+      Энэтхэгт болох “Төрийн албыг чадваржуулах сургалт”-ын
+      албан ёсны нэр, хугацааг ашигласан. Кредитийн тоо,
+      оролцогч улсын жишээ нь <strong>зөвхөн концепц</strong>.
+    </p>
+    <p class="mt-1 text-[11px] text-slate-500">
+      Workshop дээр дармагц баруун талд (эсвэл доор) тухайн
+      workshop-д:
+      зохион байгуулагч орнууд, оролцож буй орнууд,
+      улс бүрийн <strong>out / in кредит</strong> харагдана.
+    </p>
+  </section>
+
+  <!-- Жагсаалт + дэлгэрэнгүй 2 багана -->
+  <section id="list" class="grid md:grid-cols-[1.3fr,1.7fr] gap-4 items-start">
+    <!-- Workshop жагсаалт -->
+    <div class="space-y-2">
+      <h2 class="text-xs font-bold uppercase tracking-[0.18em] text-slate-700">
+        2026 оны workshop-ууд (жишээ)
+      </h2>
+      <div id="ws-list" class="space-y-2"></div>
+    </div>
+
+    <!-- Дэлгэрэнгүй -->
+    <div id="detail" class="bg-white rounded-2xl shadow p-4 text-sm min-h-[260px]">
+      <p class="text-[11px] text-slate-500">
+        Зүүн талын workshop-уудаас нэгийг сонгоход энд
+        дэлгэрэнгүй мэдээлэл гарч ирнэ.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-4 border-t border-slate-200 py-3 text-center text-[11px] text-slate-500">
+  Жишээ өгөгдөлтэй концепц прототип. Жинхэнэ систем дээр 21 гишүүн улсын
+  бодит кредитийн мэдээлэл API-гаар орох боломжтой.
+</footer>
+
+<script>
+  // Жишээ workshop өгөгдөл (нэр, хугацаа бодит, кредит/улс нь жишээ)
+  const workshops = [
+    {
+      id: "HCM-SME-2026",
+      title: "ЖДҮ-ийн хүний нөөцийн менежментийн семинар",
+      apoCode: "25-CL-10-GE-WSP-A",
+      host: "Пакистан, Карачи",
+      dates: "2026-01-27 – 2026-01-30",
+      focus: "ЖДҮ, хүний нөөц",
+      modality: "Танхим",
+      organizers: [
+        { country: "Пакистан", role: "Host / NPO", out: 6, in: 0 },
+        { country: "Япон", role: "Хамтран зохион байгуулагч", out: 5, in: 1 },
+        { country: "Малайз", role: "Хамтран зохион байгуулагч", out: 3, in: 1 }
+      ],
+      participants: [
+        { country: "Монгол", status: "Бүртгүүлсэн",  out: 2, in: 3 },
+        { country: "Тайланд", status: "Баталгаажсан", out: 1, in: 2 },
+        { country: "Вьетнам", status: "Баталгаажсан", out: 1, in: 2 },
+        { country: "Филиппин", status: "Бүртгүүлсэн", out: 0, in: 2 }
+      ]
+    },
+    {
+      id: "UPSKILL-PS-2026",
+      title: "Төрийн албыг чадваржуулах сургалт",
+      apoCode: "25-CP-25-GE-TRC-A",
+      host: "Энэтхэг, Ченнай",
+      dates: "2026-02-02 – 2026-02-06",
+      focus: "Төрийн албаны хүний нөөц",
+      modality: "Танхим",
+      organizers: [
+        { country: "Энэтхэг", role: "Host / NPO", out: 5, in: 0 },
+        { country: "Япон", role: "Хамтран зохион байгуулагч", out: 4, in: 1 },
+        { country: "Сингапур", role: "Хамтран зохион байгуулагч", out: 3, in: 1 }
+      ],
+      participants: [
+        { country: "Монгол", status: "Баталгаажсан", out: 1, in: 3 },
+        { country: "Бангладеш", status: "Бүртгүүлсэн", out: 1, in: 2 },
+        { country: "Индонез", status: "Баталгаажсан", out: 1, in: 2 },
+        { country: "Тайланд", status: "Бүртгүүлсэн", out: 0, in: 2 }
+      ]
+    }
+  ];
+
+  const wsListEl = document.getElementById("ws-list");
+  const detailEl = document.getElementById("detail");
+
+  function renderList() {
+    wsListEl.innerHTML = "";
+    workshops.forEach(ws => {
+      const btn = document.createElement("button");
+      btn.className =
+        "w-full text-left bg-white rounded-2xl shadow px-3 py-3 text-sm hover:ring-2 hover:ring-sky-300 transition";
+      btn.innerHTML = `
+        <div class="flex justify-between items-start gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              APO код: ${ws.apoCode}
+            </div>
+            <div class="font-semibold text-[14px]">${ws.title}</div>
+            <div class="mt-1 text-[11px] text-slate-600">
+              <span class="font-semibold">Host:</span> ${ws.host} ·
+              <span class="font-semibold">Хугацаа:</span> ${ws.dates}
+            </div>
+          </div>
+          <span class="px-2 py-1 text-[10px] rounded-full bg-sky-100 text-sky-800 font-semibold">
+            2026 · ${ws.modality}
+          </span>
+        </div>
+      `;
+      btn.onclick = () => renderDetail(ws);
+      wsListEl.appendChild(btn);
+    });
+  }
+
+  function renderDetail(ws) {
+    const totalOutOrg = ws.organizers.reduce((s,o)=>s+o.out,0);
+    const totalInOrg  = ws.organizers.reduce((s,o)=>s+o.in ,0);
+    const totalOutPar = ws.participants.reduce((s,p)=>s+p.out,0);
+    const totalInPar  = ws.participants.reduce((s,p)=>s+p.in ,0);
+
+    detailEl.innerHTML = `
+      <div class="text-[10px] uppercase tracking-[0.18em] text-slate-500 mb-1">
+        Workshop дэлгэрэнгүй
+      </div>
+      <h3 class="text-[15px] font-semibold mb-1">${ws.title}</h3>
+      <p class="text-[11px] text-slate-600 mb-2">
+        APO код: <span class="font-mono">${ws.apoCode}</span> ·
+        Host: ${ws.host} · Хугацаа: ${ws.dates} · Фокус: ${ws.focus}
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-3 text-[11px]">
+        <section class="bg-slate-50 rounded-xl p-2">
+          <h4 class="font-semibold text-[12px] mb-1">Зохион байгуулагч орнууд</h4>
+          <table class="w-full border-separate border-spacing-y-1">
+            <thead class="text-slate-500">
+              <tr>
+                <th class="text-left">Улс</th>
+                <th class="text-left">Үүрэг</th>
+                <th class="text-right">Out</th>
+                <th class="text-right">In</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ws.organizers.map(o => `
+                <tr class="bg-white">
+                  <td class="px-1 py-1 rounded-l-md">${o.country}</td>
+                  <td class="px-1 py-1">${o.role}</td>
+                  <td class="px-1 py-1 text-right text-sky-800 font-semibold">${o.out}</td>
+                  <td class="px-1 py-1 text-right text-emerald-700 font-semibold rounded-r-md">${o.in}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <p class="mt-1 text-[10px] text-slate-500">
+            Нийт: out ${totalOutOrg} кредит · in ${totalInOrg} кредит
+          </p>
+        </section>
+
+        <section class="bg-slate-50 rounded-xl p-2">
+          <h4 class="font-semibold text-[12px] mb-1">Оролцогч / бүртгүүлсэн орнууд</h4>
+          <table class="w-full border-separate border-spacing-y-1">
+            <thead class="text-slate-500">
+              <tr>
+                <th class="text-left">Улс</th>
+                <th class="text-left">Статус</th>
+                <th class="text-right">Out</th>
+                <th class="text-right">In</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ws.participants.map(p => `
+                <tr class="bg-white">
+                  <td class="px-1 py-1 rounded-l-md">${p.country}</td>
+                  <td class="px-1 py-1">${p.status}</td>
+                  <td class="px-1 py-1 text-right text-sky-800 font-semibold">${p.out}</td>
+                  <td class="px-1 py-1 text-right text-emerald-700 font-semibold rounded-r-md">${p.in}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <p class="mt-1 text-[10px] text-slate-500">
+            Нийт: out ${totalOutPar} кредит · in ${totalInPar} кредит
+          </p>
+        </section>
+      </div>
+
+      <p class="mt-2 text-[10px] text-slate-500">
+        * Кредитийн тоо нь концепцийн жишээ. Жинхэнэ систем дээр улс бүрийн
+        гаргасан хөрөнгө оруулалтын хэмжээгээр автоматаар тооцогдоно.
+      </p>
+    `;
+  }
+
+  renderList();
+  // Эхний workshop-ыг автоматаар нээе
+  renderDetail(workshops[0]);
+</script>
+</body>
+</html>
